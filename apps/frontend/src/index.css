@@ -1,0 +1,194 @@
+/* Leaflet CSS import — must be before @tailwind */
+@import "leaflet/dist/leaflet.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================
+   Delta Suite — Global Styles
+   ============================================= */
+
+/* --- Base Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body, #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Leaflet map must have explicit height */
+.leaflet-container {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* --- Custom Scrollbar --- */
+.scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgba(100, 116, 139, 0.3);
+    border-radius: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(100, 116, 139, 0.6);
+}
+
+/* --- Map Custom Markers --- */
+.custom-marker {
+    background: none !important;
+    border: none !important;
+}
+
+.marker-pin {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+    transition: transform 0.2s ease;
+}
+
+.marker-pin:hover {
+    transform: scale(1.15);
+}
+
+/* Pulsing halo for LOST units */
+.marker-pulse-lost .marker-pin::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(239, 68, 68, 0.4) 0%, rgba(239, 68, 68, 0) 70%);
+    animation: pulse-halo 2s ease-out infinite;
+}
+
+@keyframes pulse-halo {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(2.5);
+        opacity: 0;
+    }
+}
+
+/* --- Map Popup Overrides --- */
+.leaflet-popup-content-wrapper {
+    background: #1a1f35 !important;
+    color: #e2e8f0 !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(55, 65, 81, 0.5) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+}
+
+.leaflet-popup-tip {
+    background: #1a1f35 !important;
+}
+
+.leaflet-popup-close-button {
+    color: #94a3b8 !important;
+}
+
+/* --- Callsign Tooltip --- */
+.leaflet-tooltip {
+    background: rgba(15, 18, 37, 0.9) !important;
+    color: #e2e8f0 !important;
+    border: 1px solid rgba(55, 65, 81, 0.5) !important;
+    border-radius: 4px !important;
+    padding: 2px 8px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+.leaflet-tooltip-top::before {
+    border-top-color: rgba(15, 18, 37, 0.9) !important;
+}
+
+/* --- Status Indicator Classes --- */
+.status-operational {
+    background-color: #059669;
+}
+
+.status-engaged {
+    background-color: #dc2626;
+}
+
+.status-returning {
+    background-color: #f59e0b;
+}
+
+.status-mayday {
+    background-color: #991b1b;
+    background-image: linear-gradient(45deg, rgba(0, 0, 0, 0.1) 25%, transparent 25%, transparent 50%, rgba(0, 0, 0, 0.1) 50%, rgba(0, 0, 0, 0.1) 75%, transparent 75%, transparent);
+}
+
+.connection-connected {
+    background-color: #059669;
+}
+
+.connection-stale {
+    background-color: #d97706;
+}
+
+.connection-lost {
+    background-color: #dc2626;
+}
+
+.connection-unknown {
+    background-color: #64748b;
+}
+
+/* --- Unit Card --- */
+.unit-card {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.unit-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Cell Grid (reusable) --- */
+.cell-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.cell-label {
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+}
+
+.cell-value {
+    font-size: 14px;
+    color: #e2e8f0;
+    word-break: break-word;
+}
